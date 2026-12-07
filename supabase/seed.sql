@@ -1,0 +1,1 @@
+-- Add local development seed data after the initial schema is defined.

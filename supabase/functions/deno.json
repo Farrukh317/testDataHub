@@ -1,0 +1,6 @@
+{
+  "imports": {
+    "@faker-js/faker": "npm:@faker-js/faker@10.6.0",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@2.120.0"
+  }
+}

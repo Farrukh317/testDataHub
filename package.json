@@ -1,0 +1,41 @@
+{
+  "name": "testdatahub",
+  "version": "1.0.0",
+  "description": "A workspace-oriented platform for deterministic test data",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "npm run check:format && npm run lint && npm run typecheck && npm test",
+    "check:format": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"supabase/functions/**/*.ts\" \"supabase/functions/**/*.json\" \"*.json\" \"*.js\"",
+    "db:migrate": "supabase migration up",
+    "db:migration:new": "supabase migration new",
+    "db:reset": "supabase db reset",
+    "db:types": "supabase gen types typescript --local --schema public > src/types/database.types.ts && prettier --write src/types/database.types.ts",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"supabase/functions/**/*.ts\" \"supabase/functions/**/*.json\" \"*.json\" \"*.js\"",
+    "lint": "eslint .",
+    "supabase:start": "supabase start",
+    "supabase:status": "supabase status",
+    "supabase:stop": "supabase stop",
+    "test": "vitest run",
+    "test:db": "supabase test db",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "type": "module",
+  "dependencies": {
+    "@faker-js/faker": "10.6.0",
+    "@supabase/supabase-js": "^2.120.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "supabase": "^3.5.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}
